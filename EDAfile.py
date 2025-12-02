@@ -14,6 +14,6 @@ print(df.isnull().sum())
 new_df = df.dropna()
 print(new_df.head(5))
 #checking missing values in new data set
-print(new_df.isnull().sum())
+
 
 
