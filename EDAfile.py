@@ -1,5 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+import seaborn as sns
 
 df = pd.read_csv("D:\Semester Notes\Semester 3\R statistics\R studio docs\StudentPerformanceFactors.csv")
 #print first 5 rows
@@ -51,26 +52,21 @@ factors_to_plot = ['Hours_Studied',
                    'Physical_Activity']
 y_axis = 'Exam_Score'
 for x_col in factors_to_plot:
-    new_df.plot(
-        kind = 'scatter',
-        x = x_col,
-        y = 'Exam_Score',
-        title = f'{'Exam_Score'} vs. {x_col}',
-    )
-    plt.xlabel(x_col)
-    plt.ylabel('Exam Score')
+    sns.regplot(data = new_df,
+               x= x_col,
+               y= 'Exam_Score',
+               line_kws={'color': 'red'},)
+    plt.ylabel(f'Exam Score vs {x_col}')
     plt.show()
+
+#Scatterplot using seaborn
+
 
 #2.Histogram
 new_df['Exam_Score'].plot(kind = 'hist',
             title = 'Distribution of exam score'),
 plt.xlabel('Exam Score')
 plt.show()
-#%%
-#3.Bar plot
-data = new_df['Gender'].value_counts()
-x_axis = data.index
-y_axis = data
 
 #3.Boxplot
 new_df.boxplot(column = 'Exam_Score')
@@ -83,12 +79,40 @@ plt.ylabel('Exam Score')
 plt.show()
 
 #4.barplot
+data = new_df['Gender'].value_counts()
+x_axis = data.index
+y_axis = data
+
 plt.title('Number of students by gender')
 plt.xlabel('Gender')
 plt.ylabel('Number of students')
 plt.bar(x_axis, y_axis, align='center', color='green')
 plt.show()
 
+categorical_cols = {'Parental_Involvement',
+                    'Access_to_Resources',
+                    'Extracurricular_Activities',
+                    'Motivation_Level',
+                    'Internet_Access',
+                    'Family_Income',
+                    'School_Type',
+                    'Peer_Influence',
+                    'Parental_Education_Level',
+                    'Gender'}
+for col in categorical_cols:
+    sns.countplot(data = new_df,x= col, order= new_df[categorical_cols].value_counts().index)
+    plt.title(f'Number of student by {col}')
+    plt.ylabel('Number of students')
+
+    plt.show()
+
+#5.Pie Chart
+data = new_df['Internet_Access'].value_counts()
+plt.pie(data,labels = data.index)
+plt.title('Pie plot of internet access')
+plt.show()
+
+#pie plot loop for each column
 categorical_cols = ['Parental_Involvement',
                     'Access_to_Resources',
                     'Extracurricular_Activities',
@@ -101,14 +125,6 @@ categorical_cols = ['Parental_Involvement',
                     'Gender'  ]
 for col in categorical_cols:
     data = new_df[col].value_counts()
-
-    x_axis = data.index
-    y_axis = data
-
-    plt.bar(x_axis, y_axis, color = 'skyblue')
-    plt.title(f'Number of student by {col}')
-    plt.xlabel(col)
-    plt.ylabel('Number of students')
-
+    plt.pie(data, labels = data.index, autopct = '%1.1f%%')
+    plt.title(f'Pie plot of {col}')
     plt.show()
-
